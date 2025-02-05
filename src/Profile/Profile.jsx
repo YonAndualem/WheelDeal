@@ -4,7 +4,6 @@ import MyListing from './Components/MyListing';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import Footer from '@/components/Footer';
 import MyWishlist from './Components/MyWishlist';
-import Chat from './Components/Chat/Chat';
 import { useSearchParams } from "react-router-dom";
 import UserProfile from './Components/UserProfile';
 
@@ -19,15 +18,11 @@ function Profile() {
                 <Tabs defaultValue={defaultTab} className="w-full">
                     <TabsList className="flex justify-start w-full gap-12 bg-slate-900 text-white">
                         <TabsTrigger value="my-listing">My Listing</TabsTrigger>
-                        <TabsTrigger value="chat">Chat</TabsTrigger>
                         <TabsTrigger value="my-wishlist">My WishList</TabsTrigger>
                         <TabsTrigger value="profile">Profile</TabsTrigger>
                     </TabsList>
                     <TabsContent value="my-listing">
                         <MyListing />
-                    </TabsContent>
-                    <TabsContent value="chat">
-                        <Chat />
                     </TabsContent>
                     <TabsContent value="my-wishlist">
                         <MyWishlist />

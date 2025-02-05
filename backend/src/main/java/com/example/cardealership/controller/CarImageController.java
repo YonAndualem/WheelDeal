@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/car-images")
-@Tag(name = "Car Image Feature", description = "Car Image Feature Management")
+@Tag(name = "Car Image Feature", description = "Car Image Feature Management") //Swagger documentation
 public class CarImageController {
 
     @Autowired
