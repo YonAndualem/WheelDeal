@@ -1,92 +1,69 @@
 # WheelDeal
 
-## 🚗 About WheelDeal
+A web app for buying and selling cars. Sellers list vehicles with photos and details; buyers search, save cars to a wishlist and send offers to the seller by email.
 
-WheelDeal is a software application designed to facilitate vehicle deals by connecting buyers and sellers in an efficient and user-friendly manner. The platform simplifies the process of listing, searching, and negotiating vehicle prices, making car trading seamless.
+## Features
 
-## ✨ Features
+- **Listings:** add, edit and delete cars, with photos stored in Firebase
+- **Search:** filter by condition, make and maximum price, or browse by category
+- **Wishlist:** save cars and find them in your profile
+- **Offers:** send a price offer, which is emailed to the seller
+- **Accounts:** sign-up and sign-in with Clerk
 
-- 🏷 Vehicle Listings: Users can list their vehicles with detailed descriptions and images.
-- 🔍 Search & Filter: Buyers can easily find vehicles using advanced filtering options.
-- 💬 Messaging System: In-app messaging to negotiate and finalize deals.
-- 📌 Favorites & Saved Listings: Users can save cars for later review.
-- 🔄 Real-time Updates: Instant notifications for new listings and messages.
+In-app chat with Sendbird was started but isn't connected yet.
 
-## 🛠 Technologies Used
+## Built with
 
-- Frontend: [React]
-- Backend: [Springboot]
-- Database: [Postgers]
-- Authentication: [Clerk]
+| Part | Technology |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Java 23, Spring Boot |
+| Database | PostgreSQL |
+| Services | Clerk (sign-in), Firebase Storage (photos), Gmail SMTP (offers) |
 
-## 🚀 Installation Guide
+## Run it locally
 
-1. Clone the Repository:
-   
-   git clone https://github.com/YonAndualem/WheelDeal.git
-   cd WheelDeal
-   
-2. Install Dependencies:
-      npm install  # For Node.js projects
-   
-3. Run the Application:
-      npm run dev  # For frontend apps
-4. Access the App: Open http://localhost:5173/ in your browser (or the appropriate port).
+You need Node.js, JDK 23 and PostgreSQL with a database named `cardb`.
 
-### Backend Installation:
+```bash
+git clone https://github.com/YonAndualem/WheelDeal.git
+cd WheelDeal
+```
 
-1. Navigate to the Backend Directory:
-   
-   ```bash
-   cd backend
-   ```
+### Backend
 
-2. Install Dependencies:
-   
-   ```bash
-   ./mvnw install  # For Maven projects
-   ```
+Set these environment variables. Never commit their values.
 
-3. Run the Backend Server:
-   
-   ```bash
-   ./mvnw spring-boot:run
-   ```
+| Variable | Required | Meaning |
+|---|---|---|
+| `DB_PASSWORD` | Yes | PostgreSQL password |
+| `DB_URL` | No | Defaults to `jdbc:postgresql://localhost:5432/cardb` |
+| `DB_USERNAME` | No | Defaults to `postgres` |
+| `MAIL_USERNAME` | For offers | Gmail address that sends the offer emails |
+| `MAIL_PASSWORD` | For offers | Gmail app password for that address |
 
-4. Ensure the Backend is Running: Open http://localhost:8080/ in your browser (or the appropriate port).
+```bash
+cd backend
+./mvnw spring-boot:run
+```
 
-## 📖 Usage
+The API runs at http://localhost:8080, with Swagger docs at http://localhost:8080/swagger-ui.html.
 
-1. Sign Up/Login to access features.
-2. List a Vehicle with details and images.
-3. Search & Filter vehicles based on criteria.
-4. Contact Sellers and negotiate deals.
-5. Finalize Transactions securely.
+### Frontend
 
-## 📚 API Documentation
+Create `.env.local` in the project root:
 
-To access the API documentation, follow these steps:
+```
+VITE_API_URL=
+VITE_CLERK_PUBLISHABLE_KEY=
+VITE_FIREBASE_API_KEY=
+```
 
-1. Ensure the backend server is running.
-2. Open your browser and navigate to [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) (or the appropriate port).
+To use your own Firebase project, also change the values in `Configs/FirebaseConfig.js`.
 
-This will open the Swagger UI where you can explore and test the API endpoints.
+```bash
+npm install
+npm run dev
+```
 
-## 🔥 Contributing
-
-Contributions are welcome! If you'd like to contribute:
-
-1. Fork the repository.
-2. Create a new branch (feature-branch).
-3. Commit your changes.
-4. Push and open a Pull Request.
-
-
-
-## 📞 Contact
-
-For any issues or suggestions, please open an issue on GitHub or contact the project owner.
-
----
-
-Enjoy using WheelDeal! 🚘💨
+Open http://localhost:5173.
